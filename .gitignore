@@ -1,0 +1,12 @@
+target/
+.anchor/
+test-ledger/
+node_modules/
+dist/
+.DS_Store
+*.so
+*.log
+trident-tests/fuzz_tests/fuzzing/hfuzz_workspace
+trident-tests/fuzz_tests/fuzzing/hfuzz_target
+**/codama/generated/
+.env
