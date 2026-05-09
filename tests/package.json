@@ -1,0 +1,20 @@
+{
+  "name": "x402r-contracts-svm-tests",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@solana/kit": "^5.1.0",
+    "@solana-program/compute-budget": "^0.11.0",
+    "@solana-program/system": "^0.7.0",
+    "@solana-program/token": "^0.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^4.0.18"
+  }
+}

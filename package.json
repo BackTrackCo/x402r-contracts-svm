@@ -1,0 +1,33 @@
+{
+  "name": "x402r-contracts-svm",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Anchor workspace for the x402r authCapture SVM pilot. Unaudited.",
+  "scripts": {
+    "build": "anchor build",
+    "test": "anchor test --skip-deploy",
+    "test:local": "vitest run --config tests/vitest.config.ts",
+    "deploy:devnet": "anchor deploy --provider.cluster devnet && pnpm tsx migrations/pin-program-ids.ts devnet",
+    "deploy:mainnet": "anchor deploy --provider.cluster mainnet && pnpm tsx migrations/pin-program-ids.ts mainnet-beta",
+    "codama:generate": "tsx codama/generate.ts",
+    "fuzz": "trident fuzz run-hfuzz fuzz_splits",
+    "lint": "cargo clippy --all-targets -- -D warnings",
+    "format": "cargo fmt --all"
+  },
+  "devDependencies": {
+    "@codama/nodes-from-anchor": "^1.1.0",
+    "@codama/renderers-js": "^1.2.0",
+    "@solana/kit": "^5.1.0",
+    "@solana-program/compute-budget": "^0.11.0",
+    "@solana-program/system": "^0.7.0",
+    "@solana-program/token": "^0.9.0",
+    "@types/node": "^22.0.0",
+    "codama": "^1.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^4.0.18"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

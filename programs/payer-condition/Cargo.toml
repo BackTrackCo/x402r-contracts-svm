@@ -1,0 +1,23 @@
+[package]
+name = "payer-condition"
+version = "0.2.0"
+description = "Built-in ICondition: outer signer must equal payment_info.payer"
+license = "BUSL-1.1"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "payer_condition"
+
+[features]
+default = []
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "0.31.1"
+solana-program = "~2.1"
+auth-capture-escrow = { path = "../auth-capture-escrow", features = ["cpi"] }
