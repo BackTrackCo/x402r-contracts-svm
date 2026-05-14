@@ -1,0 +1,23 @@
+[package]
+name = "spl-token-collector"
+version = "0.2.0"
+description = "ITokenCollector implementation for SPL Token (the pilot's only collector)"
+license = "BUSL-1.1"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "spl_token_collector"
+
+[features]
+default = []
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "0.31.1"
+anchor-spl = "0.31.1"
+solana-program = "~2.1"

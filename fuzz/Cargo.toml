@@ -1,0 +1,22 @@
+[package]
+name = "auth-capture-escrow-fuzz"
+version = "0.2.0"
+edition = "2021"
+description = "Trident fuzz harness for auth-capture-escrow"
+license = "BUSL-1.1"
+
+[lib]
+name = "auth_capture_escrow_fuzz"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fuzz_splits"
+path = "fuzz_tests/fuzz_splits.rs"
+
+[dependencies]
+trident-client = "0.10"
+arbitrary = { version = "1.4", features = ["derive"] }
+auth-capture-escrow = { path = "../programs/auth-capture-escrow", features = ["no-entrypoint"] }
+
+[features]
+default = []
