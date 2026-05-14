@@ -1,7 +1,11 @@
 [workspace]
 members = [
     "programs/auth-capture-escrow",
+    "programs/payment-operator",
     "programs/spl-token-collector",
+    "programs/static-address-condition",
+    "programs/receiver-condition",
+    "programs/payer-condition",
     "fuzz",
 ]
 resolver = "2"

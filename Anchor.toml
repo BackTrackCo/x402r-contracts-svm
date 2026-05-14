@@ -8,7 +8,11 @@ skip-lint = false
 
 [programs.localnet]
 auth_capture_escrow = "AcESCRow1111111111111111111111111111111111"
+payment_operator = "PmtOpr11111111111111111111111111111111111111"
 spl_token_collector = "SPLCo11ector1111111111111111111111111111111"
+static_address_condition = "StAtAdr1111111111111111111111111111111111"
+receiver_condition = "rcvr111111111111111111111111111111111111111"
+payer_condition = "pyr1111111111111111111111111111111111111111"
 
 [programs.devnet]
 # Filled in by `migrations/deploy-devnet.ts` after `anchor deploy --provider.cluster devnet`.

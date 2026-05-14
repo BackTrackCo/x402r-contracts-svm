@@ -100,3 +100,29 @@ describe("auth-capture-escrow", () => {
     expect.fail("TODO");
   });
 });
+
+describe("auth-capture-escrow / slot dispatch", () => {
+  it("static-address-condition allows operator-signed capture", async () => {
+    expect.fail("TODO: condition slot wired with target=operator");
+  });
+
+  it("static-address-condition rejects capture when target != outer signer", async () => {
+    expect.fail("TODO");
+  });
+
+  it("receiver-condition only passes for charge (payer == receiver edge case)", async () => {
+    expect.fail("TODO");
+  });
+
+  it("payer-condition gates payer-self-service refund flow", async () => {
+    expect.fail("TODO");
+  });
+
+  it("multi-slot dispatch: [conditions=[static, receiver], hooks=[]]", async () => {
+    expect.fail("TODO");
+  });
+
+  it("slot mismatch: paymentInfo's condition_programs differs from accounts -> rejected", async () => {
+    expect.fail("TODO");
+  });
+});

@@ -4,27 +4,29 @@ Anchor workspace for the x402r `authCapture` scheme on Solana.
 
 > **Pilot. Unaudited.** Mainnet usage is at users' own risk. Pilot scope: `x402r-notes/plans/AUTHCAPTURE_SVM_PILOT.md`. Spec: `x402r-scheme/specs/schemes/authCapture/scheme_authCapture_svm.md`.
 
-## Scope
-
-This branch ships the base commerce-payments primitives only: the escrow and the SPL token collector. The x402r-specific extensions (payment-operator factory, condition plugins) ship in a follow-up PR that stacks on top of this one.
-
 ## Architectural symmetry with `base/commerce-payments`
 
-The base primitives are structured so each piece has a direct SVM counterpart of its EVM analog:
+Each commerce-payments-adjacent piece has a direct SVM counterpart of its EVM analog:
 
 | `base/commerce-payments` (EVM) | This workspace (SVM) |
 | :--- | :--- |
 | `AuthCaptureEscrow` | `auth-capture-escrow` |
+| `PaymentOperatorFactory` + `PaymentOperator` | `payment-operator` (factory + per-merchant instances via PDAs) |
 | `EIP3009TokenCollector` / `Permit2TokenCollector` | `spl-token-collector` (and future Token-2022 / bridge collectors slot in via the same `ITokenCollector` interface) |
+| `Operator` plugin slots (conditions, hooks) | `static-address-condition`, `receiver-condition`, `payer-condition` (any third-party `ICondition` / `IHook` impl slots in) |
 
 ## Programs
 
 | Program | Role |
 | --- | --- |
 | `auth-capture-escrow` | Pure escrow primitive. Holds funds, enforces expiries, validates splits + protocol fee. CPIs into a token collector for fund movement. Knows nothing about plugins / arbitration. |
+| `payment-operator` | Factory: `create_operator` allocates a per-merchant `OperatorState` PDA at `[b"operator", authority]` whose address IS the merchant's operator pubkey. Wraps escrow ixs with pre-action conditions + post-action hooks; CPIs into escrow signing as the per-merchant PDA via `invoke_signed`. |
 | `spl-token-collector` | The pilot's only `ITokenCollector` impl. SPL Token transfers for both `collect_authorize` (payer ATA → vault) and `collect_refund` (treasury → payer). |
+| `static-address-condition` | Generic `ICondition`: outer signer must equal a configured target address. |
+| `receiver-condition` | Stateless `ICondition`: outer signer must equal `payment_info.receiver`. |
+| `payer-condition` | Stateless `ICondition`: outer signer must equal `payment_info.payer`. |
 
-`reclaim` lives on the escrow and is called by the payer directly: the payer's deadline-based escape hatch is intentionally not delegated, so it remains callable regardless of any wrappers later layered on top.
+`reclaim` lives only on the escrow and is called by the payer directly: it intentionally bypasses the operator program so the payer's deadline-based escape hatch cannot be defeasibly delegated.
 
 ## Toolchain
 
@@ -40,7 +42,7 @@ The base primitives are structured so each piece has a direct SVM counterpart of
 anchor build
 anchor test --skip-deploy        # localnet, vitest under the hood
 pnpm codama:generate              # regenerates the @x402r/svm-client Kit clients
-pnpm fuzz                         # Trident fuzz on splits
+pnpm fuzz                         # Trident fuzz on splits + slot dispatch
 ```
 
 ## Deploy
@@ -58,7 +60,11 @@ The protocol-fee config (`protocolFeeBps`, `protocolFeeReceiver`) is **immutable
 
 ```
 programs/auth-capture-escrow      # Escrow primitive
+programs/payment-operator         # Factory + slot dispatch
 programs/spl-token-collector      # ITokenCollector impl for SPL
+programs/static-address-condition # ICondition #1
+programs/receiver-condition       # ICondition #2
+programs/payer-condition          # ICondition #3
 tests/                            # Vitest + Codama-generated Kit clients
 fuzz/                             # Trident fuzz harnesses
 migrations/                       # Deploy scripts (devnet + mainnet-beta)

@@ -13,7 +13,20 @@ import { join } from "node:path";
 
 const PROGRAMS = [
   { name: "auth_capture_escrow", keypairPath: "target/deploy/auth_capture_escrow-keypair.json" },
+  { name: "payment_operator", keypairPath: "target/deploy/payment_operator-keypair.json" },
   { name: "spl_token_collector", keypairPath: "target/deploy/spl_token_collector-keypair.json" },
+  {
+    name: "static_address_condition",
+    keypairPath: "target/deploy/static_address_condition-keypair.json",
+  },
+  {
+    name: "receiver_condition",
+    keypairPath: "target/deploy/receiver_condition-keypair.json",
+  },
+  {
+    name: "payer_condition",
+    keypairPath: "target/deploy/payer_condition-keypair.json",
+  },
 ];
 
 function programId(keypairPath: string): string {
