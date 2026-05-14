@@ -1,0 +1,41 @@
+[toolchain]
+anchor_version = "0.31.1"
+solana_version = "2.1.0"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+auth_capture_escrow = "AcESCRow1111111111111111111111111111111111"
+spl_token_collector = "SPLCo11ector1111111111111111111111111111111"
+
+[programs.devnet]
+# Filled in by `migrations/deploy-devnet.ts` after `anchor deploy --provider.cluster devnet`.
+# Pin the addresses produced there into this section + `packages/svm/.../constants.ts`.
+
+[programs.mainnet]
+# Filled in by `migrations/deploy-mainnet.ts` after `anchor deploy --provider.cluster mainnet`.
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "pnpm vitest run --config tests/vitest.config.ts"
+
+[test]
+startup_wait = 10000
+shutdown_wait = 2000
+upgradeable = false
+
+[test.validator]
+url = "https://api.devnet.solana.com"
+
+# Clone USDC devnet mint into the test validator so SPL transfers work without
+# spinning up a fresh mint per test.
+[[test.validator.clone]]
+address = "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
