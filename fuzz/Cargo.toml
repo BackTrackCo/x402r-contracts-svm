@@ -2,7 +2,7 @@
 name = "auth-capture-escrow-fuzz"
 version = "0.2.0"
 edition = "2021"
-description = "Trident fuzz harness for auth-capture-escrow"
+description = "Trident fuzz harness for auth-capture-escrow + slot dispatch"
 license = "BUSL-1.1"
 
 [lib]
@@ -12,6 +12,10 @@ path = "src/lib.rs"
 [[bin]]
 name = "fuzz_splits"
 path = "fuzz_tests/fuzz_splits.rs"
+
+[[bin]]
+name = "fuzz_slot_dispatch"
+path = "fuzz_tests/fuzz_slot_dispatch.rs"
 
 [dependencies]
 trident-client = "0.10"

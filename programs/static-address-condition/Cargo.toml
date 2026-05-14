@@ -1,0 +1,22 @@
+[package]
+name = "static-address-condition"
+version = "0.2.0"
+description = "Built-in ICondition: outer signer must equal a configured target address"
+license = "BUSL-1.1"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "static_address_condition"
+
+[features]
+default = []
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "0.31.1"
+solana-program = "~2.1"

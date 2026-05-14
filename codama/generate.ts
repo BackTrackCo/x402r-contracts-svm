@@ -1,6 +1,6 @@
 /**
- * Generate Solana Kit clients for `auth-capture-escrow` and `spl-token-collector`
- * from their Anchor IDLs.
+ * Generate Solana Kit clients for the escrow, collector, payment-operator,
+ * and the three built-in condition programs from their Anchor IDLs.
  *
  * Run after `anchor build`. Outputs land in
  * `x402r-contracts-svm/codama/generated/<program>/` AND
@@ -13,7 +13,14 @@ import { createFromRoot } from "codama";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const PROGRAMS = ["auth_capture_escrow", "spl_token_collector"];
+const PROGRAMS = [
+  "auth_capture_escrow",
+  "payment_operator",
+  "spl_token_collector",
+  "static_address_condition",
+  "receiver_condition",
+  "payer_condition",
+];
 
 const ROOT = join(import.meta.dirname, "..");
 
